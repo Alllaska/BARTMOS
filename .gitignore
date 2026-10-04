@@ -1,0 +1,28 @@
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+secrets/
+data/
+backups/
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Служебные файлы
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+logs/
+*.log
+.DS_Store
+Thumbs.db
