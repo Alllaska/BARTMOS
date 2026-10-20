@@ -1,0 +1,36 @@
+<Panel id="ShowMMRSettingsSection" class="SettingsSectionContainer" section="Show MMR" icon="s2r://panorama/images/control_icons/24px/check.vsvg" onload="ShowMMR_SettingsStart()">
+  <Panel class="SettingsSectionTitleContainer LeftRightFlow">
+    <Image class="SettingsSectionTitleIcon" texturewidth="48px" textureheight="48px" src="s2r://panorama/images/control_icons/24px/check.vsvg" />
+    <Label class="SettingsSectionTitle" text="Show MMR" />
+  </Panel>
+  <Panel class="SettingsSubsectionContainer" subsection="Status">
+    <Label class="SettingsSectionSubtitle" text="Status" showmmr_key="status_title" />
+    <Panel class="SettingsSectionColumnContainer FilledBackground">
+      <Panel class="SettingsSectionColumn">
+        <Label id="ShowMMRAccount" class="SettingsSubLabel" text="Account: waiting" />
+        <Label id="ShowMMRStatus" class="SettingsSubLabel" text="Storage: waiting" />
+        <Label id="ShowMMRBaseline" class="SettingsSubLabel" text="Baseline: unavailable" />
+        <Label id="ShowMMRPending" class="SettingsSubLabel" text="Pending match: none" />
+        <Label id="ShowMMRCapture" class="SettingsSubLabel" text="Recording: waiting" />
+        <Label id="ShowMMRHistory" class="SettingsSubLabel" text="History: waiting" />
+        <Label id="ShowMMRLast" class="SettingsSubLabel" text="Last result: none" />
+        <Label id="ShowMMRToday" class="SettingsSubLabel" text="Last 24 hours: none" />
+        <Button id="ShowMMRRefresh" class="ButtonBevel" onactivate="ShowMMR_SettingsRefresh()" style="width: 280px; margin-top: 12px;">
+          <Label text="Refresh from history" showmmr_key="refresh" />
+        </Button>
+        <Button id="ShowMMRReset" class="ButtonBevel" onactivate="ShowMMR_SettingsResetBaseline()" style="width: 280px; margin-top: 8px;">
+          <Label text="Start new baseline" showmmr_key="reset" />
+        </Button>
+      </Panel>
+    </Panel>
+  </Panel>
+  <Panel class="SettingsSubsectionContainer" subsection="Settings">
+    <Label class="SettingsSectionSubtitle" text="Settings" showmmr_key="settings_title" />
+    <Panel class="SettingsSectionColumnContainer FilledBackground">
+      <Panel class="SettingsSectionColumn">
+        <ToggleButton id="ShowMMRShow" text="Show MMR in match results" showmmr_key="show_toggle" onactivate="ShowMMR_SettingsChange('show', 'ShowMMRShow')" />
+        <ToggleButton id="ShowMMRAuto" text="Record results automatically (briefly opens your match history)" showmmr_key="auto_toggle" onactivate="ShowMMR_SettingsChange('auto', 'ShowMMRAuto')" />
+      </Panel>
+    </Panel>
+  </Panel>
+</Panel>
