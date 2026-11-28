@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtualenv
+.venv/
+
+# PyInstaller & Native builds
+build/
+dist/
+crates/**/target/
+*.dll
+*.so
+*.dylib
+
+# Local runtime data — NEVER commit. data/quarantine/ may hold quarantined
+# (possibly malicious) files; data/ holds the local events DB and logs.
+/data/
+sentinel/data/*
+!sentinel/data/*.joblib
+!sentinel/data/*.json
+!sentinel/data/*.model
+
+# Local settings overrides (keep the sample settings.yaml tracked)
+config/settings.local.yaml
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Internal planning docs
+prd.md
+plan.md
+phases.md
+PROGRESS.md
+architecture.md
+
+# VM screenshots and temp files
+vm_*.png
+*.zip
+*.exe
+*.pfx
+check_cpu.ps1
+measure_busy.ps1
+sentinel-docs.zip
+vm_cmd.ps1
+/test_static_classifier*.py
+.aider*
+
+# Events DB
+events.db
+events_verify.db
+
+# Driver build outputs
+x64/
+driver/**/x64/
+*.sys
+*.cer
+*.cat
+
+# Bundled third-party MinerSearch release (required for the MinerSearch scan)
+!sentinel/tools/minersearch/*.exe
+!sentinel/tools/minersearch/*.dll
+
+# Runtime state must never be committed
+sentinel/data/persistence_baseline.json
+sentinel/data/alert_daemon_seen.json
+sentinel/data/alerts.jsonl
+sentinel/data/alert_actions.jsonl
+sentinel/data/ignored.jsonl
