@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Быстрый учёт трат для Galaxy Z Flip 7">
+  <title>CashTracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <section id="home" class="screen home" aria-label="Категории трат">
+      <header class="home-head">
+        <span class="brand">CashTracker</span>
+        <span class="today">
+          <span class="today-label">Сегодня</span>
+          <span id="today-amount">0 ₽</span>
+        </span>
+      </header>
+      <div class="stage-wrap">
+        <div id="orbit" class="orbit"></div>
+      </div>
+    </section>
+
+    <section id="dash" class="screen dash" hidden aria-label="Сводка за месяц">
+      <div class="dash-scroll">
+        <header class="dash-head">
+          <div class="dash-heading">
+            <h1 id="dash-month" class="dash-month">Месяц</h1>
+            <span id="dash-today" class="dash-today">Сегодня 0 ₽</span>
+          </div>
+          <button id="dash-goals" class="ghost-btn" type="button">Цели</button>
+        </header>
+
+        <button id="dash-income" class="card card-action" type="button" aria-label="Добавить доход">
+          <span class="card-top">
+            <span class="card-label">Заработано</span>
+            <span id="earned-value" class="card-value">0 ₽</span>
+          </span>
+          <span class="bar"><i id="earned-bar" class="bar-fill earned"></i></span>
+          <span id="earned-note" class="card-note">Цель не задана</span>
+        </button>
+
+        <section class="card">
+          <div class="card-top">
+            <span class="card-label">Потрачено</span>
+            <span id="spent-value" class="card-value">0 ₽</span>
+          </div>
+          <div class="bar"><i id="spent-bar" class="bar-fill spent"></i></div>
+          <div id="spent-note" class="card-note">Лимиты не заданы</div>
+        </section>
+
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">Категории</span>
+            <span class="section-hint">нажмите, чтобы добавить</span>
+          </div>
+          <div id="dash-cat-list" class="dash-cat-list"></div>
+        </section>
+
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">Последние</span>
+          </div>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
+
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">По месяцам</span>
+            <span class="section-hint">траты и доход</span>
+          </div>
+          <div id="months-list" class="months-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="goals" class="screen sheet" hidden aria-label="Цели на месяц">
+      <header class="sheet-head">
+        <span class="sheet-title">Цели на месяц</span>
+        <button id="goals-close" class="ghost-btn" type="button">Готово</button>
+      </header>
+      <div class="sheet-scroll">
+        <div class="section-title">Доход</div>
+        <div id="goal-income" class="goal-list"></div>
+
+        <div class="section-title">Лимиты трат</div>
+        <div id="goal-cats" class="goal-list"></div>
+
+        <p class="sheet-hint">Нажмите на строку, чтобы задать сумму. Ноль сбрасывает цель.</p>
+      </div>
+    </section>
+
+    <section id="entry" class="screen entry" hidden aria-label="Ввод суммы">
+      <div class="entry-inner">
+        <div class="entry-cat-row">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="entry-cat-name">Еда</span>
+          <span id="entry-kind" class="muted">· расход</span>
+          <button id="entry-reset" class="reset-btn" type="button" hidden>Сбросить</button>
+        </div>
+
+        <div class="entry-input-row">
+          <button id="entry-back" class="icon-btn back" type="button" aria-label="Отмена">×</button>
+
+          <div id="amount-box" class="amount-box">
+            <span class="amount-dot" aria-hidden="true"></span>
+            <output id="amount" class="amount empty" aria-live="polite">0</output>
+            <span class="currency" aria-hidden="true">₽</span>
+          </div>
+
+          <button id="entry-save" class="icon-btn save is-dim" type="button" aria-label="Сохранить">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12.5l4.2 4.2L19 6.8"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="keypad" class="keypad" role="group" aria-label="Цифровая клавиатура"></div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-food" viewBox="0 0 24 24">
+      <path d="M4 10a8 8 0 0 1 16 0"></path>
+      <path d="M4 10h16"></path>
+      <path d="M4 14h16"></path>
+      <path d="M5 17h14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"></path>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 10.7 12 3l9 7.7"></path>
+      <path d="M5 9.5V21h14V9.5"></path>
+      <path d="M9.5 21v-6h5v6"></path>
+    </symbol>
+    <symbol id="i-transport" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="15" rx="3"></rect>
+      <path d="M4 11h16"></path>
+      <path d="M8 18v3M16 18v3"></path>
+      <circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+      <circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+    </symbol>
+    <symbol id="i-shopping" viewBox="0 0 24 24">
+      <path d="M6.2 8h11.6l1.1 12.2a1.8 1.8 0 0 1-1.8 1.8H6.9a1.8 1.8 0 0 1-1.8-1.8L6.2 8Z"></path>
+      <path d="M9 8V6.2a3 3 0 0 1 6 0V8"></path>
+    </symbol>
+    <symbol id="i-leisure" viewBox="0 0 24 24">
+      <path d="M7.2 7h9.6a5 5 0 0 1 4.9 6l-.7 3.1a2.4 2.4 0 0 1-4.1 1.1L15 15H9l-1.9 2.2a2.4 2.4 0 0 1-4.1-1.1L2.3 13a5 5 0 0 1 4.9-6Z"></path>
+      <path d="M7.5 10.2v3.6M5.7 12h3.6"></path>
+      <circle cx="16" cy="11" r=".9" fill="currentColor" stroke="none"></circle>
+      <circle cx="18" cy="13" r=".9" fill="currentColor" stroke="none"></circle>
+    </symbol>
+    <symbol id="i-other" viewBox="0 0 24 24">
+      <circle cx="6" cy="12" r="1.4"></circle>
+      <circle cx="12" cy="12" r="1.4"></circle>
+      <circle cx="18" cy="12" r="1.4"></circle>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7"></path>
+    </symbol>
+  </svg>
+
+  <script src="js/categories.js"></script>
+  <script src="js/money.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
