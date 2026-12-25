@@ -428,6 +428,7 @@ button:focus-visible {
   display: grid;
   border: 1px solid var(--line);
   border-radius: clamp(14px, 3.5cqmin, 20px);
+  touch-action: none;
   background: var(--surface);
   font-size: clamp(20px, 7.4cqmin, 34px);
   font-variant-numeric: tabular-nums;
@@ -571,6 +572,7 @@ button:focus-visible {
 }
 
 .bar {
+  position: relative;
   display: block;
   height: 6px;
   overflow: hidden;
@@ -593,6 +595,16 @@ button:focus-visible {
 
 .bar-fill.over {
   background: #ff453a;
+}
+
+/* Перевыполнение цели по заработку: золотая полоса поверх основной. */
+.bar-fill.earned-over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: #ffd60a;
+  box-shadow: 0 0 6px rgba(255, 214, 10, .45);
 }
 
 .dash-section {

@@ -20,6 +20,7 @@
   const monthsListEl = document.getElementById('months-list');
   const earnedValueEl = document.getElementById('earned-value');
   const earnedBarEl = document.getElementById('earned-bar');
+  const earnedOverBarEl = document.getElementById('earned-over-bar');
   const earnedNoteEl = document.getElementById('earned-note');
   const spentValueEl = document.getElementById('spent-value');
   const spentBarEl = document.getElementById('spent-bar');
@@ -239,7 +240,10 @@
 
     earnedValueEl.textContent = rub(totals.income);
     setBar(earnedBarEl, incomeGoal ? totals.income / incomeGoal : 0);
-    earnedBarEl.classList.toggle('over', Boolean(incomeGoal) && totals.income >= incomeGoal);
+    // Перевыполнение цели показываем отдельной золотой полосой поверх основной.
+    setBar(earnedOverBarEl, incomeGoal && totals.income > incomeGoal
+      ? (totals.income - incomeGoal) / incomeGoal
+      : 0);
     if (!incomeGoal) {
       earnedNoteEl.textContent = 'Цель не задана';
     } else if (totals.income >= incomeGoal) {
@@ -505,9 +509,24 @@
       if (key === 'back') button.setAttribute('aria-label', 'Стереть');
       if (key === ',') button.setAttribute('aria-label', 'Запятая');
 
-      button.addEventListener('click', function () {
-        pressKey(key);
-      });
+      if (window.PointerEvent) {
+        // Срабатываем сразу на касании: быстрые серии нажатий не теряются,
+        // даже если браузер не успевает синтезировать click.
+        button.addEventListener('pointerdown', function (event) {
+          if (!event.isPrimary) return;
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          pressKey(key);
+        });
+        // click с detail 0 приходит с клавиатуры или от средств доступности.
+        button.addEventListener('click', function (event) {
+          if (event.detail !== 0) return;
+          pressKey(key);
+        });
+      } else {
+        button.addEventListener('click', function () {
+          pressKey(key);
+        });
+      }
 
       fragment.appendChild(button);
     });

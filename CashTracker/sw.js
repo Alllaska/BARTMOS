@@ -1,4 +1,4 @@
-const CACHE = 'cashtracker-v3';
+const CACHE = 'cashtracker-v5';
 const ASSETS = [
   './',
   './index.html',
